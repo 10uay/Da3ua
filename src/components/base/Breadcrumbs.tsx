@@ -1,21 +1,27 @@
+import { useTranslation } from "react-i18next";
+
 interface BreadcrumbsProps {
   title: string[];
   path?: string[];
 }
 
 export default function Breadcrumbs({ title, path = [] }: BreadcrumbsProps) {
+  const { t } = useTranslation()
+
   const formattedTitle = title.map((item, index) => (
     <span
       className={index < title.length - 1 ? "" : "dark:text-main-color text-secondary-color"}
       key={index}
     >
-      {item}
+      {t(`common.${item}`).includes(".") ? item : t(`common.${item}`)}
     </span>
   ));
 
   const formattedPath = path.map((item, index) => (
     <span key={index}>
-      <span className="font-semibold text-[#A0A0A0]">{item}</span>
+      <span className="font-semibold text-[#A0A0A0]">
+        {t(`common.${item}`).includes(".") ? item : t(`common.${item}`)}
+      </span>
       {index < path.length - 1 && (
         <span className="mx-2 text-[#A0A0A0]">/</span>
       )}

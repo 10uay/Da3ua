@@ -1,5 +1,6 @@
 import { axios } from '@/utils/imports'
 import { validatePasswords } from '../../functions/validatePasswords';
+// import { Navigate } from 'react-router-dom';
 
 type SignupProp = {
   domain: string
@@ -10,17 +11,20 @@ export type FormDataProp = {
   password: string;
   conPassword: string;
   username: string;
-  id_card: string;
+  idCard: string;
 }
 
 export async function handleSignup({ domain, formData }: SignupProp) {
-  const { email, password, conPassword, username, id_card } = formData
+  const { email, password, conPassword, username, idCard } = formData
   const lang = localStorage.getItem('lang');
 
   await validatePasswords({ password, conPassword })
+    .catch(err => { throw new Error(err.message || "Password validation failed"); });
 
-  return axios
-    .post(`${domain}/api/auth/signup`, { email, password, username, id_card }, {
+  // console.log('first')
+
+  return await axios
+    .post(`${domain}/api/auth/signup`, { email, password, username, idCard }, {
       headers: {
         "Content-Type": "application/json",
         "Accept-Language": lang

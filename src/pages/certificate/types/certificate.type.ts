@@ -48,9 +48,11 @@ export type Certificate = {
   classification: Classification;
   name: string;
   accessibility: Accessibility;
+  owner: string | null;
+  price: number;
   language: Language;
   background: Background;
-  images?: Image[];
+  images: Image[];
   texts?: Text[];
-  qr?: QR;
+  qr: QR;
 };

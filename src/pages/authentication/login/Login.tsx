@@ -43,7 +43,7 @@ export default function Login() {
   });
 
   return (
-    <div className="container mx-auto lg:w-[600px] w-full mt-10">
+    <div className="container mx-auto lg:w-[600px] w-full sm:mb-10">
       <div className="relative sm:h-[250px] h-[150px] select-none">
         <TextPressure
           text="login!"
@@ -71,8 +71,8 @@ export default function Login() {
         beforeNext={async (step) => {
           if (step === 2) {
             // شغّل الـ mutation وانتظر نتيجته
-            const res = await mutationEmail.mutateAsync();
-            return !!res; // ✅ ارجع true إذا نجح، false إذا فشل
+            await mutationEmail.mutateAsync(); // const res =
+            // return !!res; // ✅ ارجع true إذا نجح، false إذا فشل
           }
 
           if (step === 3) {
@@ -89,14 +89,14 @@ export default function Login() {
         <Step>
           <h2 className="text-xl font-bold dark:text-white">Welcome to your website!</h2>
           <p>Check out the next step!</p>
-          <Link to='/signup' className=" block underline dark:text-main-color text-secondary-color !mt-4">or go to signup!</Link>
+          <Link to='/signup' className="block underline dark:text-main-color text-secondary-color !mt-4">or go to signup!</Link>
         </Step>
         <Step>
           <Label htmlFor="email" className="text-xl dark:text-white mb-2">Enter your email:</Label>
           <Input id="email" type="email" placeholder="Email" className="mb-1" onChange={(e) => setEmail(e.target.value)} value={email} />
         </Step>
         <Step>
-          <Label htmlFor="password" className="text-xl dark:text-white  mb-2">Enter the password:</Label>
+          <Label htmlFor="password" className="text-xl dark:text-white mb-2">Enter the password:</Label>
           <ul className="text-sm mb-3">
             <li>- Password must be 8–32 characters</li>
             <li>- Include at least one uppercase letter</li>

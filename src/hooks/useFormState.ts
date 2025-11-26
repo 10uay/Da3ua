@@ -9,7 +9,7 @@ export const useFormState = (initialState = {}) => {
     disabled: false
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormState(prev => ({
       ...prev,
@@ -30,6 +30,7 @@ export const useFormState = (initialState = {}) => {
     ...formState,
     handleChange,
     setLoading,
-    setErrors: (errors) => setFormState(prev => ({ ...prev, errors }))
-  };
-};
+    setErrors: (errors: Record<string, string>) =>
+      setFormState(prev => ({ ...prev, errors }))
+  }
+}

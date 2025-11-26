@@ -8,9 +8,13 @@ export interface IComment {
 }
 
 export default function Comment({ comment, username, position }: IComment) {
+  const lang = localStorage.getItem('lang')
   return (
-    <div className="py-10 sm:px-9 px-3 bg-background rounded-global-value sm:max-w-[400px] max-w-[300px] mx-auto
-                    flex flex-col gap-4 justify-center items-start">
+    <div
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      className="py-10 sm:px-9 px-3 bg-background rounded-global-value sm:max-w-[400px] max-w-[300px] mx-auto min-h-[340px]
+                    flex flex-col gap-4 justify-center items-center"
+    >
 
       {/* STARS */}
       <div className="flex gap-1 justify-start items-center">
@@ -20,7 +24,7 @@ export default function Comment({ comment, username, position }: IComment) {
       </div>
 
       {/* COMMENT */}
-      <p className="dark:text-[#A0A0A0] text-gray-700 leading-7 mb-2">
+      <p className="dark:text-[#A0A0A0] text-gray-700 leading-7 mb-2 text-center">
         {comment}
       </p>
 

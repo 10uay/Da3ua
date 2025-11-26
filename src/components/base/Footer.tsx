@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SocialMedia from "./SocialMedia";
+import { useTranslation } from "react-i18next";
 
 interface LinkProp {
   title: string
@@ -7,20 +8,21 @@ interface LinkProp {
 }
 
 export default function Footer() {
+  const { t } = useTranslation()
   const links: LinkProp[] = [
     {
       title: "help",
       path: "/contact-us"
     },
     {
-      title: "Term’s & Condition",
+      title: "term’s_&_condition",
       path: "/faq"
     },
     {
-      title: "Privacy Policy",
-      path: "/privacy-policy"
+      title: "client",
+      path: "/client"
     }, {
-      title: "about",
+      title: "about_us",
       path: "/about-us"
     }
   ]
@@ -30,7 +32,7 @@ export default function Footer() {
                     flex md:flex-row flex-col gap-14 items-center justify-between py-12 px-10 sm:mb-2 w-full">
       {/* L */}
       <div className="flex flex-col gap-5 md:items-start items-center justify-center shrink">
-        <h2 className="text-4xl font-semibold">Dawoh</h2>
+        <h2 className="text-4xl font-semibold">{t('common.dawoh')}</h2>
         <div>
           <SocialMedia />
         </div>
@@ -45,15 +47,15 @@ export default function Footer() {
               className="capitalize text-[#161616] hover:text-white transition-all text-lg font-semibold"
               key={index}
             >
-              {item.title}
+              {t(`common.${item.title}`)}
             </Link>
           ))}
         </div>
 
         <div className="flex flex-col gap-2 md:items-end justify-end items-center text-center
                       text-gray-300 dark:text-gray-700">
-          <span>Created by Dawoh, Powered by Al-Resime</span>
-          <span>All rights reserved © 2025</span>
+          <span>{t('footer.resime')}</span>
+          <span>{t('footer.rights')}</span>
         </div>
       </div>
     </div>

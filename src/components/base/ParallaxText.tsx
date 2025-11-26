@@ -31,7 +31,7 @@ function ScrollText({ children, baseVelocity = 100 }: ParallaxProps) {
   const x = useTransform(baseX, (v) => `${wrap(-20, -45, v)}%`);
 
   const directionFactor = useRef<number>(1);
-  useAnimationFrame((t, delta) => {
+  useAnimationFrame((_, delta) => {
     let moveBy = directionFactor.current * baseVelocity * (delta / 1000);
 
     if (velocityFactor.get() < 0) {
@@ -46,7 +46,7 @@ function ScrollText({ children, baseVelocity = 100 }: ParallaxProps) {
   });
 
   return (
-    <div className="parallax">
+    <div className="parallax max-w-screen border-x-2 border-main-color">
       <motion.div className="scroller" style={{ x }}>
         <span>{children} </span>
         <span>{children} </span>
@@ -57,11 +57,11 @@ function ScrollText({ children, baseVelocity = 100 }: ParallaxProps) {
   );
 }
 
-export default function ParallaxText() {
+export default function ParallaxText({text1, text2}: { text1: string, text2: string }) {
   return (
-    <section>
-      <ScrollText baseVelocity={-5}>contact with Dawoh * </ScrollText>
-      <ScrollText baseVelocity={5}>Alresime Company </ScrollText>
+    <section className='container' dir='ltr'>
+      <ScrollText baseVelocity={-5}>{text1}</ScrollText>
+      <ScrollText baseVelocity={5}>{text2}</ScrollText>
     </section>
   );
 }

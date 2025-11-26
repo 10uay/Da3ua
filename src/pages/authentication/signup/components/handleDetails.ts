@@ -9,15 +9,15 @@ type DetailProp = {
 
 type DetailsProp = {
   username: string,
-  id_card: string
+  idCard: string
 }
 
 export const handleDetails = async ({ domain, formData }: DetailProp) => {
-  const { username, id_card } = formData
+  const { username, idCard } = formData
 
   const lang = localStorage.getItem('lang');
   const resultU = validateUsername(username);
-  const resultI = validateIdCard(id_card);
+  const resultI = validateIdCard(idCard);
 
   if (!resultU) {
     return Promise.reject(
@@ -31,7 +31,7 @@ export const handleDetails = async ({ domain, formData }: DetailProp) => {
   }
 
   return await axios
-    .post(`${domain}/api/auth/check-id`, { id_card }, {
+    .post(`${domain}/api/auth/check-id`, { idCard }, {
       headers: {
         "Content-Type": "application/json",
         "Accept-Language": lang

@@ -1,79 +1,23 @@
 import { Redo } from "lucide-react"
 import MainButton from "@/components/base/MainButton"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
-
-interface AccordionProps {
-  question: string
-  ans: string
-}
+import { useTranslation } from "react-i18next"
 
 export default function Faqs() {
-  const accordions: {
-    title: string
-    content: AccordionProps[]
-  }[] = [
-      {
-        title: "General information FAQs",
-        content: [
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          },
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          },
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          },
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          }
-        ]
-      }, {
-        title: "General information FAQs",
-        content: [
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          },
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          },
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          },
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          }
-        ]
-      }, {
-        title: "General information FAQs",
-        content: [
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          },
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          },
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          },
-          {
-            question: "What services does your agency provide?",
-            ans: "We specialize in including graphic design, branding, website design and development, UX/UI design, social media marketing, digital advertising, video production, and content creation."
-          }
-        ]
-      },
-    ]
+  const { t } = useTranslation()
+
+  type FaqItem = {
+    question: string;
+    ans: string;
+  };
+
+  type FaqCategory = {
+    title: string;
+    items: FaqItem[];
+  };
+
+  const accordions = t('faq.faqCategories', { returnObjects: true }) as FaqCategory[];
+
 
   return (
     <div className="flex flex-col md:flex-row gap-12 justify-center md:items-start items-center px-2">
@@ -97,11 +41,11 @@ export default function Faqs() {
           <div><img src="/images/message.png" alt="message" className="w-20" /></div>
 
           <div className="flex flex-col justify-center items-center gap-1">
-            <span className="text-center">We always available to discus with you</span>
+            <span className="text-center">{t('faq.contactMessage')}</span>
             <a href="mailto:info@dawoh.com" className="font-semibold dark:text-[#D7D7D7]">info@dawoh.com</a>
           </div>
 
-          <MainButton text="contact us" />
+          <MainButton text="contact_us" path="/contact-us" />
         </div>
       </div>
 
@@ -121,7 +65,7 @@ export default function Faqs() {
               key={index}
               className="flex flex-col gap-3 justify-start items-start w-full flex-1 cursor-pointer"
             >
-              {item.content.map((acc, index) => (
+              {item.items.map((acc, index) => (
                 <AccordionItem
                   value={`item-${index + 1}`}
                   className="!border-2 mb-0 py-5 px-8 rounded-4xl w-full flex-1 group"

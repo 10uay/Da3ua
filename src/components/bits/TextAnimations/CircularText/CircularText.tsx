@@ -105,7 +105,11 @@ const CircularText: React.FC<CircularTextProps> = ({
 
   return (
     <motion.div
-      className={`m-0 mx-auto rounded-full sm:w-[180px] sm:h-[180px] w-[170px] h-[170px] relative font-black text-white text-center cursor-pointer origin-center ${className}`}
+      className={
+        `m-0 mx-auto rounded-full sm:w-[180px] sm:h-[180px] w-[170px] h-[170px] overflow-hidden
+        relative font-black text-white text-center cursor-pointer origin-center
+        ${className}`
+      }
       style={{ rotate: rotation }}
       initial={{ rotate: 0 }}
       animate={controls}

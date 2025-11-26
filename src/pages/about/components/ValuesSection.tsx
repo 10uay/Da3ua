@@ -4,9 +4,18 @@ import CircularText from '@/components/bits/TextAnimations/CircularText/Circular
 import { useNavigate } from 'react-router-dom';
 import TinyTitle from '@/components/base/TinyTitle';
 import ListedItems from '@/components/base/ListedItems';
+import { useTranslation } from 'react-i18next';
 
 export default function ValuesSection() {
-  const arrayBuffer: string[] = ["Creativity and Innovation", "Client-Centricity", "Integrity and Transparency", "Excellence and Quality"]
+  const { t } = useTranslation()
+
+  // const arrayBuffer: string[] = ["Creativity and Innovation", "Client-Centricity", "Integrity and Transparency", "Excellence and Quality"]
+  const arrayBuffer: string[] = [
+    t("about.values.list.creativity"),
+    t("about.values.list.clientCentricity"),
+    t("about.values.list.integrity"),
+    t("about.values.list.excellence")
+  ]
 
   const navigate = useNavigate();
   const handleClick = () => {
@@ -14,23 +23,23 @@ export default function ValuesSection() {
   }
 
   return (
-    <div className="flex md:flex-row flex-col items-center justify-start gap-14 overflow-hidden px-2">
+    <div className="flex md:flex-row flex-col items-center justify-start gap-14 overflow-hidden ">
       {/* IMAGE */}
-      <div className="bright-line !rounded-global-value overflow-hidden grow">
+      <div className="bright-line !rounded-global-value overflow-hidden grow ">
         <div className="the-border">
-          <img src="/images/about-img.jpg" alt="about-img" className='w-full bg-cover' />
+          <img loading='lazy' src="/images/about-img.jpg" alt="about img" className='w-full bg-cover' />
         </div>
       </div>
 
       {/* DESCRIPTION */}
       <div className="flex flex-col md:gap-6 gap-2.5 shrink">
-        <TinyTitle text="about us" />
+        <TinyTitle text="about_us" />
 
-        <h1 className="md:text-6xl text-2xl font-semibold">A team of
-          <span className="dark:text-main-color text-secondary-color"> creative thinkers</span>
+        <h1 className="md:text-6xl text-2xl font-semibold">{t('about.values.title')}{" "}
+          <span className="dark:text-main-color text-secondary-color">{t('about.values.highlight')}</span>
         </h1>
 
-        <p className="dark:text-gray-400">We’re a full-service design agency specializing in branding, web design, and creative strategies that elevate businesses.</p>
+        <p className="dark:text-gray-400">{t('about.values.description')}</p>
 
         {/*  */}
         <div className="flex flex-col md:flex-row md:items-center items-start justify-between gap-5">

@@ -12,14 +12,14 @@ html {
 [dir="rtl"] {
   direction: rtl;
   text-align: right;
-  font-family: "Cairo", sans-serif;
+  font-family: "Cairo", sans-serif !important;
 }
 
 /* Left-to-right text direction (e.g., English) */
 [dir="ltr"] {
   direction: ltr;
   text-align: left;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", sans-serif !important;
 }
 
 body {
@@ -32,7 +32,7 @@ body {
 
 ::selection {
   color: #2b68a8;
-  background: black;
+  background: transparent;
 }
 
 ::-webkit-scrollbar {
@@ -43,6 +43,7 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   --tw-bg-opacity: 1;
   background-color: transparent;
+  /* background-color: #69c8bc; */
 }
 
 /* @media (max-width: 958px) {
@@ -58,7 +59,7 @@ body {
 
 ::-webkit-scrollbar-track {
   --tw-bg-opacity: 1;
-  background-color: transparent;
+  /* background-color: transparent; */
 }
 
 ::selection {
@@ -73,9 +74,8 @@ body {
 
 @custom-variant dark (&:is(.dark *));
 
-
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  /* font-family: system-ui, Avenir, Helvetica, Arial, sans-serif; */
   line-height: 1.5;
   font-weight: 400;
 
@@ -209,7 +209,7 @@ body {
 }
 
 .dark {
-  --background: #161616;
+  --background: #000000; /* 161616 */
   --background-site: rgb(0, 0, 0); /* for Carousel */
   --text-body: rgb(222, 222, 222); /* for Carousel */
   --detail-medium-contrast: rgb(25, 25, 25); /* for Carousel */
@@ -291,4 +291,9 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
 }

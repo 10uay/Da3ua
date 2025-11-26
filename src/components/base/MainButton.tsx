@@ -1,14 +1,17 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
 const MainButton = ({ text, path }: { text: string, path: string }) => {
+  const { t } = useTranslation()
+
   return (
     <StyledWrapper>
       <div className="container drop-shadow-xl">
-        <Link to={path} className="button type--C bg-background">
+        <Link to={path} className="button type--C bg-background" >
           <div className="button__line" />
           <div className="button__line" />
-          <span className="button__text uppercase">{text}</span>
+          <span className="button__text uppercase">{t(`common.${text}`)}</span>
           <div className="button__drow1" />
           <div className="button__drow2" />
         </Link>

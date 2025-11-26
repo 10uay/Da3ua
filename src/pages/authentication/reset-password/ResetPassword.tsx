@@ -60,7 +60,7 @@ export default function ResetPassword() {
   });
 
   return (
-    <div className="container mx-auto lg:w-[600px] w-full mt-10">
+    <div className="container mx-auto lg:w-[600px] w-full mt-10 sm:mb-10">
       <div className="relative sm:h-[250px] h-[150px] select-none">
         <TextPressure
           text="the code"

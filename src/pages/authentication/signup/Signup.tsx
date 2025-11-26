@@ -20,7 +20,7 @@ export default function Signup() {
     password: '',
     conPassword: '',
     username: '',
-    id_card: ''
+    idCard: ''
   });
 
   // Handler for input changes
@@ -32,9 +32,7 @@ export default function Signup() {
   // handle Check Details
   const mutationDetails = useMutation({
     mutationFn: () => handleDetails({ domain, formData }),
-    onError: (err: Error) => {
-      toast.error(err.message)
-    },
+    onError: (err: Error) => toast.error(err.message)
   });
 
   // handle Check Email
@@ -43,12 +41,10 @@ export default function Signup() {
     onError: (err: Error) => toast.error(err.message)
   });
 
-  // handle Check Email
+  // handle Sign Up
   const mutationSignup = useMutation({
     mutationFn: () => handleSignup({ domain, formData }),
-    onError: (err: Error) => {
-      toast.error(err.message)
-    },
+    onError: (err: Error) => toast.error(err.message),
     onSuccess: () => {
       navigate('/verify-account')
       localStorage.setItem('email', formData.email.trim())
@@ -56,7 +52,7 @@ export default function Signup() {
   });
 
   return (
-    <div className="container mx-auto lg:w-[600px] w-full mt-10">
+    <div className="container mx-auto lg:w-[600px] w-full mt-10 sm:mb-18">
       <div className="relative sm:h-[250px] h-[150px] select-none">
         <TextPressure
           text="signup!"
@@ -82,22 +78,26 @@ export default function Signup() {
         //   }
         // }}
         beforeNext={async (step) => {
-          if (step === 2) {
-            const res = await mutationDetails.mutateAsync();
-            return !!res;
+          try {
+            if (step === 2) {
+              const res = await mutationDetails.mutateAsync();
+              return !!res;
+            }
+            if (step === 3) {
+              await mutationEmail.mutateAsync(); // const res =
+              // return !!res;
+            }
+            if (step === 4) {
+              const res = await mutationSignup.mutateAsync();
+              return !!res;
+            }
+            return true;
+          } catch {
+            // 🚫 Stop stepper movement if any mutation fails
+            return false;
           }
-          if (step === 3) {
-            const res = await mutationEmail.mutateAsync();
-            console.log(res)
-            return !!res;
-          }
-          if (step === 4) {
-            const res = await mutationSignup.mutateAsync();
-            return !!res;
-          }
-
-          return true;
         }}
+
         mutation={mutationEmail as UseMutationResult}
         backButtonText="Previous"
         nextButtonText="Next"
@@ -125,18 +125,18 @@ export default function Signup() {
             value={formData.username}
           />
 
-          <Label htmlFor="id_card" className="text-xl capitalize mb-1 dark:text-white">Enter your ID card:</Label>
+          <Label htmlFor="idCard" className="text-xl capitalize mb-1 dark:text-white">Enter your ID card:</Label>
           <ul className="text-sm mb-2">
             <li>- it must be 9-12 numbers</li>
           </ul>
           <Input
-            id="id_card"
+            id="idCard"
             type="text"
             placeholder="Ex. 123456789"
             className="mb-1"
-            name="id_card"
+            name="idCard"
             onChange={handleChange}
-            value={formData.id_card}
+            value={formData.idCard}
           />
         </Step>
 
@@ -180,6 +180,11 @@ export default function Signup() {
             onChange={handleChange}
             value={formData.conPassword}
           />
+        </Step>
+
+        {/* nothing */}
+        <Step>
+          lll
         </Step>
       </SignUpStepper>
     </div>

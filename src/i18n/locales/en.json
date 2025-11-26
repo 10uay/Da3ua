@@ -1,0 +1,252 @@
+{
+  "common": {
+    "dawoh": "Dawoh",
+    "home": "Home",
+    "documents": "Documents",
+    "certificates": "Certificates",
+    "followers": "Followers",
+    "no_results": "No results found",
+    "loading": "Loading...",
+    "client": "Client",
+    "pricing": "Pricing",
+    "about_us": "About us",
+    "about": "about",
+    "about_our": "about our",
+    "journey": "journey",
+    "contact_us": "Contact us",
+    "contact": "Contact",
+    "us": "us",
+    "faq": "FAQ",
+    "FAQs": "FAQs",
+    "help": "Help",
+    "term’s_&_condition": "Term’s & Condition",
+    "testimonials": "Testimonials",
+    "plan": "plans",
+    "Email": "email",
+    "Username": "username",
+    "Rows per page": "Rows per page",
+    "No results.": "No results.",
+    "enter_your_email": "enter your email:",
+    "get them": "get them",
+    "creative_toolkit": "creative toolkit",
+    "lets_started": "let's started",
+    "path": "path",
+    "Success": "success",
+    "Updated At": "updated At",
+    "updated At": "updated At",
+    "Serial Number": "Serial Number",
+    "search": "Search",
+    "here": "here",
+    "page-not-found": "page not found",
+    "404": "404",
+    "go-back-to-home": "go back to home",
+    "orders": "orders",
+    "order": "order",
+    "your": "your",
+    "new_order": "new order",
+    "order_title": "order title",
+    "Price": "price",
+    "price": "price",
+    "no_results_found": "no results found",
+    "rows_per_page": "rows per page",
+    "of": "of",
+    "riyal": "riyal",
+    "paid": "paid",
+    "completed": "completed",
+    "certificate_name": "Certificate Name",
+    "creator_name": "Creator Name",
+    "created_at": "Created At",
+    "username": "Username",
+    "email": "Email",
+    "serial_number": "Serial Number",
+    "updated_at": "Updated At",
+    "all": "All",
+    "please_wait": "Please wait",
+    "image": "image",
+    "page": "page",
+    "add_recipient": "add recipient",
+    "recipients": "recipients",
+    "total_cost": "total cost",
+    "more_pages": "more pages",
+    "next": "next",
+    "previous": "Previous",
+    "documents_fetched_successfully": "Documents fetched successfully",
+    "followers_fetched_successfully": "Followers fetched successfully"
+  },
+  "footer": {
+    "resime": "Created by Dawoh, Powered by Al-Resime",
+    "rights": "All rights reserved © 2025"
+  },
+  "auth": {
+    "login": "Login",
+    "signup": "Signup",
+    "logout": "Logout",
+    "verify_email": "Verify email",
+    "forget_password": "Forget password",
+    "reset_password": "Reset password"
+  },
+  "home": {
+    "herosection_1": "Enhancing the online invitation experience with unparalleled technology and quality...",
+    "herosection_2": "We design innovative invitations, combining technology with simplicity to manage your events professionally...",
+    "herosection_3": "We provide seamless and advanced digital services to efficiently organize and manage invitations, taking events to a new level of excellence."
+  },
+  "cert": {
+    "make_them_real": "make them real",
+    "language": "language",
+    "price": "price",
+    "classification": "classification",
+    "name": "name",
+    "owner": "owner",
+    "accessibility": "accessibility",
+    "my_certificates": "My own certificates",
+    "public_certificates": "Public certificates",
+    "trainee": "trainee",
+    "appreciation": "appreciation",
+    "congratulations": "congratulations",
+    "event": "event",
+    "advertise": "advertise",
+    "other": "other",
+    "english": "english",
+    "arabic": "arabic",
+    "please_select_an_image": "please select an image",
+    "unable_to_load_image": "unable to load image",
+    "manual": "Manual",
+    "auto": "Auto",
+    "private": "خاص",
+    "public": "عام",
+    "please_select_excel_file": "يرجى تحديد ملف Excel",
+    "unable_to_read_the_Excel_file": "تعذر قراءة ملف Excel",
+    "choce_XLSX_file": "اختر ملف XLSX"
+  },
+  "success_metrics": {
+    "description": "We specialize in creating professional and customizable e-certificates that celebrate achievements, recognize excellence, and build trust. Whether you’re an organization, educator, or business, our platform makes it effortless to design, generate, and deliver digital certificates that leave a lasting impression.",
+    "certificates_issued": "certificates issued",
+    "industries_served": "industries served",
+    "client_satisfaction": "client satisfaction"
+  },
+  "faq": {
+    "generalInfoTitle": "General Information FAQs",
+    "faqCategories": [
+      {
+        "title": "About Our Platform",
+        "items": [
+          {
+            "question": "What is this platform for?",
+            "ans": "We help organizations create, manage, and issue secure electronic certificates with ease."
+          },
+          {
+            "question": "Can I customize the certificate design?",
+            "ans": "Yes, our editor allows full customization including text, colors, and images."
+          },
+          {
+            "question": "Is there a limit to how many certificates I can issue?",
+            "ans": "No limits! You can issue as many certificates as your plan allows."
+          },
+          {
+            "question": "Are the certificates verifiable?",
+            "ans": "Yes, every e-certificate has a unique verification code and URL for authenticity."
+          }
+        ]
+      },
+      {
+        "title": "Billing & Pricing",
+        "items": [
+          {
+            "question": "How does the pricing work?",
+            "ans": "We offer flexible pricing plans based on your usage and organization size."
+          },
+          {
+            "question": "Do you offer refunds?",
+            "ans": "Yes, refunds are available under our fair refund policy within 7 days of purchase."
+          },
+          {
+            "question": "Is payment secure?",
+            "ans": "All transactions are encrypted and processed securely through trusted gateways."
+          }
+        ]
+      },
+      {
+        "title": "Account & Support",
+        "items": [
+          {
+            "question": "How can I contact support?",
+            "ans": "You can reach our team anytime at info@dawoh.com."
+          },
+          {
+            "question": "Can multiple users manage the same account?",
+            "ans": "Yes, our platform supports team-based account management."
+          },
+          {
+            "question": "Can I delete my account?",
+            "ans": "You can request account deletion at any time from your settings panel."
+          },
+          {
+            "question": "Do you provide onboarding help?",
+            "ans": "Yes, we offer step-by-step onboarding and live chat assistance."
+          }
+        ]
+      }
+    ],
+    "contactMessage": "We’re always available to discuss with you",
+    "contactButton": "Contact Us"
+  },
+  "contact_us": {
+    "timelineItems": [
+      {
+        "id": 1,
+        "title": "For a public inquiry",
+        "description": "Submitted PR #342 with new feature implementation. Waiting for code review from team leads.",
+        "date": "support@dawoh.com",
+        "link": "mailto:support@dawoh.com"
+      },
+      {
+        "id": 2,
+        "title": "For a private inquiry",
+        "description": "Automated tests and build process initiated. Running unit tests and code quality checks.",
+        "date": "+966 54 442 7890",
+        "link": "https://wa.me/966544427890"
+      },
+      {
+        "id": 3,
+        "title": "Check the mother company",
+        "description": "Received comments on PR. Minor adjustments needed in error handling and documentation.",
+        "date": "alresime.com",
+        "link": "https://alresime.com"
+      }
+    ],
+    "happy_clients": "happy clients",
+    "hear_from_our": "Hear from our"
+  },
+  "about": {
+    "values": {
+      "sectionTag": "about_us",
+      "title": "A team of",
+      "highlight": "creative thinkers",
+      "description": "We help organizations design and issue professional digital certificates that build trust and credibility. Our platform combines creativity, precision, and technology to make certification effortless.",
+      "list": {
+        "creativity": "Creativity and Innovation",
+        "clientCentricity": "Client Centricity",
+        "integrity": "Integrity and Transparency",
+        "excellence": "Excellence and Quality"
+      }
+    },
+    "toolbox": {
+      "headingPrefix": "Our toolbox for ",
+      "headingHighlight": "innovation"
+    }
+  },
+  "price": {
+    "balance": {
+      "message": "Your balance is:"
+    },
+    "per_year": "/Per Year",
+    "basic_plan": "Basic Plan",
+    "premium_plan": "Premium Plan",
+    "advanced_plan": "Advanced Plan",
+    "No any hidden fees pay": "No any hidden fees pay",
+    "Authentication QR": "Authentication QR"
+  },
+  "order": {
+    "create_an_order": "create an order"
+  }
+}

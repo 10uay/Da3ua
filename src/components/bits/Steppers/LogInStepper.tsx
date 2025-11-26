@@ -1,6 +1,3 @@
-/*
-  Installed from https://reactbits.dev/ts/tailwind/
-*/
 import React, {
   useState,
   Children,
@@ -95,13 +92,12 @@ export default function LogInStepper({
 
   return (
     <div
-      className="flex min-h-full flex-1 flex-col items-center justify-center p-4 sm:aspect-[4/3] md:aspect-[2/1]"
+      className="flex flex-1 flex-col items-center justify-center p-4 sm:aspect-[4/3] md:aspect-[2/1]"
       {...rest}
     >
       <div
         className={`mx-auto w-full max-w-md rounded-4xl shadow-xl bg-secondary-background border-2
                     border-gray-300 dark:border-secondary-color ${stepCircleContainerClassName}`}
-      // style={{ border: "1px solid #222" }}
       >
         <div
           className={`${stepContainerClassName} flex w-full items-center p-8`}
@@ -380,8 +376,6 @@ function StepConnector({ isComplete }: StepConnectorProps) {
     </div>
   );
 }
-
-// interface CheckIconProps extends React.SVGProps<SVGSVGElement> { }
 
 function CheckIcon(props: SVGProps<SVGSVGElement>) {
   return (

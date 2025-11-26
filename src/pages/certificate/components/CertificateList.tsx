@@ -1,18 +1,30 @@
+import { Link } from "react-router-dom"
 import type { Certificate } from "../types/certificate.type"
-import Card from "./Card"
+import Card2 from "./Card2"
+import NoResults from "@/components/base/NoResults"
 
 
 type CertificateListProp = {
   certificates: Certificate[]
+  domain: string
 }
 
-export default function CertificateList({ certificates }: CertificateListProp) {
+export default function CertificateList({ certificates, domain }: CertificateListProp) {
   return (
-    <div className="flex flex-wrap justify-center items-center gap-5">
-      {certificates.map((cert, insex) => (
-        <Card cert={cert} key={insex} />
-        // id="" name="UNIVERSE OF UI" price={1} state="public"
-      ))}
-    </div>
+    <div className="flex flex-wrap justify-center items-center gap-5 mb-7">
+      {certificates.length === 0 ? (
+        <NoResults />
+      ) : (
+        <>
+          {certificates.map((cert, index) => (
+            <Link to={`make-one/${cert.id}`} key={index}>
+              <Card2 certificate={cert} domain={domain} />
+            </Link>
+          ))}
+        </>
+      )}
+
+    </div >
+
   )
 }

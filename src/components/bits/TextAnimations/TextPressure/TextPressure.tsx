@@ -1,5 +1,5 @@
 /*
-	Installed from https://reactbits.dev/ts/tailwind/
+  Installed from https://reactbits.dev/ts/tailwind/
 */
 
 import { useEffect, useRef, useState } from "react";
@@ -167,6 +167,7 @@ const TextPressure: React.FC<TextPressureProps> = ({
 
   return (
     <div
+      dir="ltr"
       ref={containerRef}
       className="relative w-full h-full overflow-hidden bg-transparent px-4"
     >
@@ -194,9 +195,8 @@ const TextPressure: React.FC<TextPressureProps> = ({
 
       <h1
         ref={titleRef}
-        className={`text-pressure-title ${className} ${
-          flex ? "flex justify-between" : ""
-        } ${stroke ? "stroke" : ""} uppercase text-center`}
+        className={`text-pressure-title ${className} ${flex ? "flex justify-between" : ""
+          } ${stroke ? "stroke" : ""} uppercase text-center`}
         style={{
           fontFamily,
           fontSize: fontSize,
@@ -211,7 +211,9 @@ const TextPressure: React.FC<TextPressureProps> = ({
         {chars.map((char, i) => (
           <span
             key={i}
-            ref={(el) => (spansRef.current[i] = el)}
+            ref={(el: HTMLSpanElement | null) => {
+              spansRef.current[i] = el;
+            }}
             data-char={char}
             className="inline-block dark:!text-main-color text-secondary-color"
           >

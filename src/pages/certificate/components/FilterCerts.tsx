@@ -16,6 +16,8 @@ import type {
   Classification,
   Language,
 } from "../types/certificate.type";
+import { Input } from "@/components/ui/input";
+import { useTranslation } from "react-i18next";
 
 type FilterCertsProps = {
   onSearch: (filters: Filter) => void;
@@ -23,7 +25,9 @@ type FilterCertsProps = {
 };
 
 export default function FilterCerts({ onSearch, loading }: FilterCertsProps) {
+  const { t } = useTranslation()
   const [filters, setFilters] = useState<Filter>({
+    name: "",
     classification: "congratulations",
     accessibility: "public",
     language: "AR",
@@ -41,6 +45,21 @@ export default function FilterCerts({ onSearch, loading }: FilterCertsProps) {
   return (
     <div className="select-none mb-5 flex gap-3 lg:flex-row flex-col justify-center items-center
                     relative container mx-auto w-fit bg-secondary-background shadow-lg rounded-lg lg:py-2 px-2 py-4">
+      {/* Name OF Certtificate */}
+      <div className="flex flex-col space-y-1.5">
+        <Input
+          className="placeholder:text-gray-600 hover:cursor-pointer"
+          placeholder={t("common.certificate_name")}
+          type="text"
+          autoComplete="off"
+          value={filters.name}
+          onChange={(e) => setFilters((prev) => ({
+            ...prev,
+            name: e.target.value,
+          }))}
+        />
+      </div>
+
       {/* ACCESSIBILITY */}
       <Select
         value={filters.accessibility}
@@ -52,13 +71,13 @@ export default function FilterCerts({ onSearch, loading }: FilterCertsProps) {
         }
       >
         <SelectTrigger className="w-[200px]">
-          <SelectValue placeholder="Accessibility" />
+          <SelectValue placeholder={t("cert.accessibility")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Accessibility</SelectLabel>
-            <SelectItem value="private">My own certificates</SelectItem>
-            <SelectItem value="public">Public certificates</SelectItem>
+            <SelectLabel>{t("cert.accessibility")}</SelectLabel>
+            <SelectItem value="private">{t("cert.my_certificates")}</SelectItem>
+            <SelectItem value="public">{t("cert.public_certificates")}</SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
@@ -74,14 +93,14 @@ export default function FilterCerts({ onSearch, loading }: FilterCertsProps) {
         }
       >
         <SelectTrigger className="w-[170px]">
-          <SelectValue placeholder="Classification" />
+          <SelectValue placeholder={t("cert.classification")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Classification</SelectLabel>
+            <SelectLabel>{t("cert.classification")}</SelectLabel>
             {classificationItems.map((item) => (
               <SelectItem value={item} key={item}>
-                {item}
+                {t(`cert.${item}`)}
               </SelectItem>
             ))}
           </SelectGroup>
@@ -99,13 +118,13 @@ export default function FilterCerts({ onSearch, loading }: FilterCertsProps) {
         }
       >
         <SelectTrigger className="w-[160px]">
-          <SelectValue placeholder="Language" />
+          <SelectValue placeholder={t("cert.language")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Language</SelectLabel>
-            <SelectItem value="EN">english</SelectItem>
-            <SelectItem value="AR">arabic</SelectItem>
+            <SelectLabel>{t("cert.language")}</SelectLabel>
+            <SelectItem value="EN">{t("cert.english")}</SelectItem>
+            <SelectItem value="AR">{t("cert.arabic")}</SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
@@ -119,10 +138,10 @@ export default function FilterCerts({ onSearch, loading }: FilterCertsProps) {
         {loading ? (
           <>
             <Loader2 className="animate-spin" />
-            Please wait...
+            {t("common.please_wait")}...
           </>
         ) : (
-          "Search"
+          t("common.search")
         )}
       </Button>
     </div>

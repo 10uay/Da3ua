@@ -19,7 +19,7 @@ const Carousel: React.FC<PropType> = (props) => {
     useDotButton(emblaApi)
 
   return (
-    <section className="embla">
+    <section className="embla" dir='ltr'>
       <div className="embla__viewport" ref={emblaRef}>
         <div className="embla__container">
           {comments.map((item, index) => (
